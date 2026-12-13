@@ -1,0 +1,23 @@
+{
+  "name": "dsa-lakehouse-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "evidence build",
+    "dev": "evidence dev"
+  },
+  "dependencies": {
+    "@evidence-dev/core-components": "5.4.2",
+    "@evidence-dev/evidence": "^40.0.0",
+    "@evidence-dev/sdk": "4.0.2",
+    "@evidence-dev/tailwind": "3.1.4",
+    "@sveltejs/kit": "2.8.4",
+    "@sveltejs/vite-plugin-svelte": "3.1.2",
+    "autoprefixer": "10.4.20",
+    "git-remote-origin-url": "4.0.0",
+    "postcss": "8.4.49",
+    "svelte": "4.2.19",
+    "tailwindcss": "3.4.17",
+    "vite": "5.4.21"
+  }
+}

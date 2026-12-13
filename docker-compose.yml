@@ -1,0 +1,13 @@
+services:
+  dagster:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      STORAGE_BACKEND: local
+      LAKE_ROOT: /app/lake
+      DSA_LAKE_ROOT: /app
+      MAX_ROWS: "${MAX_ROWS:-1000}"
+      SAMPLE_PLATFORMS: "${SAMPLE_PLATFORMS:-}"
+    volumes:
+      - ./lake:/app/lake

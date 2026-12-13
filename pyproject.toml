@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dsa-lakehouse-pipeline"
+version = "0.1.0"
+description = "Incremental ELT pipeline for the EU DSA Transparency Database"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "httpx>=0.28,<1",
+  "pyarrow>=18,<21",
+  "polars>=1.20,<2",
+  "python-dotenv>=1.0,<2",
+  "boto3>=1.36,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "ruff>=0.9,<1",
+]
+dagster = [
+  "dagster>=1.9,<2",
+  "dagster-dbt>=0.25,<1",
+]
+dbt = [
+  "dbt-core>=1.9,<2",
+  "dbt-duckdb>=1.9,<2",
+]
+
+[project.scripts]
+dsa-ingest = "dsa_pipeline.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dsa_pipeline"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

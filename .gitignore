@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.env
+lake/
+*.duckdb
+*.duckdb.wal
+*.log
+.pytest_cache/
+.ruff_cache/
+target/
+dbt_packages/
+logs/
+node_modules/
+dashboard/build/
+dashboard/.evidence/
