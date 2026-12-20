@@ -6,12 +6,21 @@ This project builds a production-style medallion pipeline for EU DSA Statements 
 
 ## Results
 
-| Metric | Value |
-|---|---|
-| Local synthetic ingestion test | Implemented and verified by pytest |
-| Live DSA rows/day | Not claimed until a live run is documented |
-| Pipeline runtime | Not measured yet |
-| Monthly cost | €0 with local/free-tier services |
+No real DSA backfill has been run and no daily-volume, rejection, dbt, runtime, idempotency,
+or data-insight result is claimed. A HEAD request on 2026-12-20 to the documented 2026-12-19
+official dump URL returned HTTP 200 and `Content-Length: 2691692130` (2,691,692,130 bytes,
+about 2.51 GiB for one day). The current CLI buffers each whole archive before applying
+`MAX_ROWS` / `SAMPLE_PLATFORMS`, so those options do not bound download memory or bandwidth.
+The machine has 12 logical processors and 16 GiB RAM. Backfill is pending an owner decision
+about the large download or a streaming sampler.
+
+| Required measurement | Result | Command / evidence |
+|---|---|---|
+| Rows, rejects, silver and gold counts | Not measured | Real backfill not run |
+| Ingest, dbt build and dbt test runtime | Not measured | Real backfill not run |
+| Parquet/raw size ratio and idempotency | Not measured | Real backfill not run |
+| dbt test passed / failed / warned | Not measured | Real backfill not run |
+| Insights and charts | Not available | No real gold layer exists |
 
 ## Architecture
 
@@ -76,12 +85,12 @@ The exact URL and format rationale are documented in [docs/DECISIONS.md](docs/DE
 
 Solo implementation: source discovery, ingestion, storage, dbt modelling, orchestration, dashboard, IaC, and CI.
 
-## Limitations & next steps
+## Limitations
 
-- Live credentialed R2/Cloudflare resources are intentionally not created.
-- Live daily volumes and runtime require a real data run.
-- The Evidence project is scaffolded; data-specific SQL must be executed against a populated DuckDB warehouse.
-- PySpark benchmarking is a stretch milestone.
+- The local CLI currently buffers a complete daily archive before sampling; multi-gigabyte dumps need a streaming implementation or owner-approved resource plan.
+- This project has no measured real-data volumes, runtime, quality results, or findings yet.
+- Evidence is scaffolded and has not been built against a populated real-data warehouse.
+- The current run is single-node; no PySpark benchmark is available.
 
 ## Data and licence
 
