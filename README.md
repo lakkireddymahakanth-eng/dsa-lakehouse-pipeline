@@ -11,8 +11,16 @@ or data-insight result is claimed. A HEAD request on 2026-12-20 to the documente
 official dump URL returned HTTP 200 and `Content-Length: 2691692130` (2,691,692,130 bytes,
 about 2.51 GiB for one day). The current CLI buffers each whole archive before applying
 `MAX_ROWS` / `SAMPLE_PLATFORMS`, so those options do not bound download memory or bandwidth.
-The machine has 12 logical processors and 16 GiB RAM. Backfill is pending an owner decision
-about the large download or a streaming sampler.
+The machine is an Intel Core i5-11400H @ 2.70 GHz with 12 logical processors and 16 GiB RAM.
+Backfill is pending an owner decision about the large download or a streaming sampler.
+
+The availability check on 2026-12-20 used:
+
+```powershell
+python -c "import httpx; u='https://d3vax7phxnku8l.cloudfront.net/raw/pqt/data/tdb_data/global___full/daily_dumps_chunked/sor-global-2026-12-19-full.parquet.zip'; r=httpx.head(u,follow_redirects=True,timeout=30); print(r.status_code,r.headers.get('content-length'),r.headers.get('content-type'))"
+```
+
+It returned `200 2691692130 application/zip`; no dump was downloaded.
 
 | Required measurement | Result | Command / evidence |
 |---|---|---|
